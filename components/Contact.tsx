@@ -1,18 +1,12 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Phone, Mail, MapPin, Instagram, MessageCircle } from 'lucide-react';
+import { Mail, MapPin, Instagram } from 'lucide-react';
 
 interface ContactProps {
   onOpenBooking: () => void;
 }
 
 const Contact: React.FC<ContactProps> = ({ onOpenBooking }) => {
-  const phoneNumbers = [
-    { number: '+91 97114 36932', label: 'Rajiv Chauhan (CEO)', isPrimary: true },
-    { number: '+91 99997 47085', label: 'Team Lead', isPrimary: false },
-    { number: '+91 98737 76574', label: 'Project Coordinator', isPrimary: false },
-  ];
-
   const email = 'rajiv830@gmail.com';
   const address = {
     line1: 'Shop No. 436-A, Ground Floor',
@@ -51,37 +45,6 @@ const Contact: React.FC<ContactProps> = ({ onOpenBooking }) => {
 
           {/* Contact Details Grid */}
           <div className="grid grid-cols-1 gap-12 md:justify-self-end md:justify-items-center md:text-center max-w-sm w-full">
-            {/* Phone Numbers Section */}
-            <div className="flex flex-col items-center">
-              <h3 className="text-nirvana-light uppercase tracking-widest text-xs mb-6 flex items-center gap-2">
-                <Phone size={16} className="text-nirvana-gold" />
-                Call Us
-              </h3>
-              <div className="space-y-3 flex flex-col items-center">
-                {phoneNumbers.map((phone, index) => (
-                  <motion.a
-                    key={phone.number}
-                    href={`tel:${phone.number.replace(/\s/g, '')}`}
-                    custom={index}
-                    variants={contactItemVariants}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true }}
-                    className="flex flex-col group items-center"
-                  >
-                    <span className={`text-sm transition-colors ${
-                      phone.isPrimary 
-                        ? 'text-nirvana-gold font-semibold' 
-                        : 'text-nirvana-muted group-hover:text-nirvana-gold'
-                    }`}>
-                      {phone.number}
-                    </span>
-                    <span className="text-xs text-nirvana-muted/60">{phone.label}</span>
-                  </motion.a>
-                ))}
-              </div>
-            </div>
-
             {/* Email Section */}
             <div className="flex flex-col items-center">
               <h3 className="text-nirvana-light uppercase tracking-widest text-xs mb-6 flex items-center gap-2">
@@ -91,7 +54,7 @@ const Contact: React.FC<ContactProps> = ({ onOpenBooking }) => {
               <motion.a
                 href={`mailto:${email}`}
                 variants={contactItemVariants}
-                custom={3}
+                custom={0}
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true }}
@@ -129,17 +92,6 @@ const Contact: React.FC<ContactProps> = ({ onOpenBooking }) => {
           <div className="md:justify-self-end md:text-right">
             <h3 className="text-nirvana-light uppercase tracking-widest text-xs mb-6">Follow Us</h3>
             <div className="flex gap-6 justify-start md:justify-end">
-              <motion.a
-                href="https://wa.me/919711436932?text=Hi%20Rajiv%2C%20I%27d%20like%20to%20discuss%20a%20project."
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="WhatsApp Rajiv (CEO)"
-                whileHover={{ scale: 1.15, color: '#C9A24D' }}
-                transition={{ duration: 0.2 }}
-                className="text-nirvana-muted hover:text-nirvana-gold transition-colors"
-              >
-                <MessageCircle size={24} />
-              </motion.a>
               <motion.a
                 href="https://www.instagram.com/nirvanainteriorstudio/"
                 target="_blank"
