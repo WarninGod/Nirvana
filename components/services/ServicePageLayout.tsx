@@ -204,46 +204,7 @@ const ServicePageLayout: React.FC<ServicePageLayoutProps> = ({
         </div>
       </section>
 
-      {/* Section 5: Portfolio Preview */}
-      <section className="py-24 px-6 md:px-12">
-        <div className="max-w-7xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6 }}
-            className="mb-16"
-          >
-            <span className="text-nirvana-gold uppercase tracking-widest text-xs mb-4 block">
-              Our Work
-            </span>
-            <h2 className="font-serif text-3xl md:text-4xl text-nirvana-light">
-              Selected Projects
-            </h2>
-          </motion.div>
-
-          {/* Coming Soon */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6 }}
-            className="relative py-24 border border-white/5 bg-nirvana-dark/50 text-center"
-          >
-            <span className="text-nirvana-gold uppercase tracking-[0.2em] text-xs mb-4 block">
-              Portfolio
-            </span>
-            <h3 className="font-serif text-3xl md:text-4xl text-nirvana-light mb-4">
-              Coming Soon
-            </h3>
-            <p className="text-nirvana-muted text-sm max-w-sm mx-auto">
-              We're currently curating our finest work in this category.
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Section 6: CTA */}
+      {/* Section 5: CTA */}
       <section className="py-24 px-6 md:px-12 bg-nirvana-dark border-t border-white/5">
         <div className="max-w-7xl mx-auto text-center">
           <motion.div

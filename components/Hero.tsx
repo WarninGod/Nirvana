@@ -79,15 +79,6 @@ const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
           </motion.p>
           
           <motion.div variants={itemVariants} style={{ willChange: 'transform' }} className="mt-8 flex flex-col md:flex-row gap-6 items-center">
-            <motion.a 
-              href="#portfolio"
-              whileHover={{ scale: 1.02, backgroundColor: "rgba(201, 162, 77, 0.1)" }}
-              whileTap={{ scale: 0.98 }}
-              className="px-8 py-4 border border-nirvana-gold text-nirvana-gold uppercase tracking-widest text-sm transition-colors cursor-pointer"
-            >
-              View Projects
-            </motion.a>
-            <span className="text-nirvana-muted/50 hidden md:inline-block">—</span>
             <button 
               onClick={onOpenBooking}
               className="text-nirvana-light hover:text-nirvana-gold transition-colors text-sm uppercase tracking-widest border-b border-transparent hover:border-nirvana-gold pb-1"

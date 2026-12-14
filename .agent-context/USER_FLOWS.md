@@ -3,7 +3,7 @@
 ## 1. Explore the home page
 
 1. Browser loads `index.html`; `index.tsx` mounts the app and global SEO metadata.
-2. `App.tsx` renders Navbar, Hero, Services, and Contact directly; Craftsmanship, WoodSculptures, and Portfolio are lazy imports inside Suspense boundaries.
+2. `App.tsx` renders Navbar, Hero, Services, and Contact directly; Craftsmanship and WoodSculptures are lazy imports inside Suspense boundaries.
 3. Section content comes from component literals/static service data. Images and fonts are retrieved from external URLs; no content API or application database is involved.
 4. Navbar and hero links use document hash anchors. CTA buttons invoke callback props and change App's local `currentPage` state.
 5. No loading/error UI exists for ordinary static images, fonts, or static content. Lazy module boundaries show a generic full-screen "Loading..." fallback.
@@ -13,7 +13,7 @@
 1. User activates one of the three service cards in `Services.tsx`.
 2. The card calls `onExplore(serviceId)`; `App.tsx` scrolls to the top and sets `currentPage` to a service state.
 3. App renders `ServicePageLayout` with the selected `ServiceType`.
-4. The layout looks up local `servicesData[serviceType]`, then renders hero, paragraphs, capabilities, and process steps. Its portfolio area is a static "Coming Soon" panel.
+4. The layout looks up local `servicesData[serviceType]`, then renders hero, paragraphs, capabilities, and process steps. It no longer includes a project-preview section.
 5. Back returns to the home state; Book/CTA switches to booking.
 6. No URL/history update or network/database request occurs. Refreshing loses this view state.
 

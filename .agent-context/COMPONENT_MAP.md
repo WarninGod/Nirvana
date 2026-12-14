@@ -13,11 +13,10 @@
 | Module | Responsibility | Reuse/relationships |
 |---|---|---|
 | `components/Navbar.tsx` | Desktop/mobile section navigation, scroll-sensitive styling, mobile menu, booking CTA. | Receives `onOpenBooking` from App; anchor links target home sections. |
-| `components/Hero.tsx` | Landing hero, parallax image, scroll indicator, portfolio anchor, booking CTA. | Receives `onOpenBooking`. |
+| `components/Hero.tsx` | Landing hero, parallax image, scroll indicator, booking CTA. | Receives `onOpenBooking`. |
 | `components/Services.tsx` | Three service cards and service selection callback. Contains an internal `ServiceCard`. | Receives `onExploreService`; uses `ServiceType` from service data. |
 | `components/Craftsmanship.tsx` | Static artisan/craftsmanship and signature collection content. | Lazy-loaded in App. |
 | `components/WoodSculptures.tsx` | Static joinery/decor section and internal mouse-driven `TiltCard`. | Lazy-loaded in App; image source is external. |
-| `components/Portfolio.tsx` | Visible exported component is a "Coming Soon" portfolio section. File also contains unused project data and an unrendered `PortfolioItem` gallery implementation. | Lazy-loaded in App; does not receive data or API props. |
 | `components/Contact.tsx` | Static email/address, Instagram link, privacy/terms alert handlers, booking CTA. | Receives `onOpenBooking`; does not publish phone numbers or phone-linked messaging links. |
 
 ## Booking and service views
@@ -25,7 +24,7 @@
 | Module | Responsibility | Reuse/relationships |
 |---|---|---|
 | `components/BookingPage.tsx` | Consultation fields, local state, development mock, production POST, error/success display. | Receives `onBack`; used by App view switch. |
-| `components/services/ServicePageLayout.tsx` | Shared service view: nav, hero, description, capabilities, process, portfolio placeholder, booking CTA, footer. | Receives `serviceType`, `onBack`, and `onOpenBooking`. |
+| `components/services/ServicePageLayout.tsx` | Shared service view: nav, hero, description, capabilities, process, booking CTA, footer. | Receives `serviceType`, `onBack`, and `onOpenBooking`. |
 | `components/services/serviceData.ts` | `ServiceType`, typed service model, and content for kitchens, media panels, interior decor. | Used by Services, App, and ServicePageLayout. |
 
 ## Helpers, styles, assets, and configuration
@@ -44,7 +43,6 @@
 
 ## Dead or apparently unused implementation
 
-- `Portfolio.tsx` defines `projects`, `Project`, and `PortfolioItem`, but the exported `Portfolio` function renders only a coming-soon panel and never uses the gallery. The related hover state/gallery code is currently unreachable from the page.
 - `Box` is imported but unused in `Services.tsx`; `ArrowRight` is imported but unused in `ServicePageLayout.tsx`; several loop indices/parameters and the Vite config `mode` parameter are also unused.
 - `metadata.json` is not referenced by source or `index.html`; the actual registered manifest is `public/manifest.json`.
 - `RESEND_SETUP.md` and `SECURITY_AUDIT_REPORT.md` are informational docs, not runtime modules; parts are contradicted by current source.

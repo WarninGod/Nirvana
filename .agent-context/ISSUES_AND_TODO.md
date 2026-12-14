@@ -15,7 +15,7 @@ Findings below are based on source inspection. They have not been fixed as part 
 6. **Form validation mismatch.** Name/email are required in HTML; message is not, but API requires it. Add a client requirement and consistent server validation. Type and budget are optional according to current endpoint behavior.
 7. **View state is not represented in URL/history.** Booking and service views all retain the same pathname; refresh/share/direct entry loses the view and browser back does not switch the state. This also constrains per-view SEO.
 8. **CORS configuration is overly broad/inconsistent.** API combines `Access-Control-Allow-Origin: *` with credentials true and advertises more methods than it handles. Current same-origin fetch does not need broad cross-origin access; narrow the policy if cross-origin access is not intended.
-9. **Accessibility gaps in form/navigation and dormant gallery code.** Form labels are not programmatically associated with inputs; no explicit `aria-live` is set for submission status/errors. If the currently unused portfolio gallery is reconnected, its hover-driven overlay also needs keyboard interaction. Review focus visibility, reduced-motion behavior, and mobile menu keyboard behavior.
+9. **Accessibility gaps in form/navigation.** Form labels are not programmatically associated with inputs; no explicit `aria-live` is set for submission status/errors. Review focus visibility, reduced-motion behavior, and mobile menu keyboard behavior.
 10. **Contact legal copy is only an alert.** Privacy and Terms links display hard-coded short statements via `alert()` and do not point to actual policy/terms pages. The privacy statement makes a compliance claim not substantiated by implementation.
 11. **Global static SEO for all view states.** `SEO` renders one static set of metadata. Service content is not represented in metadata; booking/service states have no unique canonical/title.
 12. **Static asset/metadata drift.** `metadata.json` appears unused and references `/icons/icon-192x192.png` and `/icons/icon-512x512.png`, which are absent from the source inventory. The registered `public/manifest.json` instead points to the root logo image. Confirm the intended metadata source and installable icon assets.
@@ -23,12 +23,11 @@ Findings below are based on source inspection. They have not been fixed as part 
 
 ## Lower priority / maintenance
 
-14. **Portfolio implementation is dead/incomplete.** Exported component renders "Coming Soon"; the local project array and `PortfolioItem` gallery are not used. Either connect verified project data or remove the abandoned implementation when product direction is clear.
-15. **No tests, lint, or explicit type-check scripts.** `package.json` exposes dev/build/preview only. Vite build transpilation is not a TypeScript type check.
-16. **No dedicated error/empty states for remote imagery.** Unsplash assets are hard-coded external dependencies without fallback; network failure can leave empty/unstyled visual regions.
-17. **Markup/anchor consistency.** `index.html` contains a duplicate closing `</html>` tag. The `craftsmanship` anchor ID occurs on both a wrapper in App and the inner section.
-18. **Potential stale content.** The sitemap includes only root and some fragment URLs, while app view states are not URLs; its `lastmod` values are hard-coded. Home copy and the footer year are also static and require maintenance.
-19. **Unused symbols and imports.** See `COMPONENT_MAP.md`; remove only after confirming intended future use.
+14. **No tests, lint, or explicit type-check scripts.** `package.json` exposes dev/build/preview only. Vite build transpilation is not a TypeScript type check.
+15. **No dedicated error/empty states for remote imagery.** Unsplash assets are hard-coded external dependencies without fallback; network failure can leave empty/unstyled visual regions.
+16. **Markup/anchor consistency.** `index.html` contains a duplicate closing `</html>` tag. The `craftsmanship` anchor ID occurs on both a wrapper in App and the inner section.
+17. **Potential stale content.** The sitemap includes only root and some fragment URLs, while app view states are not URLs; its `lastmod` values are hard-coded. Home copy and the footer year are also static and require maintenance.
+18. **Unused symbols and imports.** See `COMPONENT_MAP.md`; remove only after confirming intended future use.
 
 ## Existing audit findings checked against source
 
@@ -40,5 +39,5 @@ Findings below are based on source inspection. They have not been fixed as part 
 ## Not verified
 
 - Live Vercel function routing, configured environment values, production build/deployment, actual Resend success/failure, rate behavior, image availability, user traffic, and legal/compliance correctness.
-- Whether dead portfolio code, root `metadata.json`, or README inaccuracies are intentional or part of upcoming work.
+- Whether root `metadata.json` and README inaccuracies are intentional or part of upcoming work.
 

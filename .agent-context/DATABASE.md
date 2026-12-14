@@ -11,8 +11,7 @@ The consultation endpoint sends an email with Resend. It does not insert or pers
 | Data | Source | Persistence |
 |---|---|---|
 | Service descriptions, capabilities, process steps | `components/services/serviceData.ts` | Static source constants |
-| Service cards and project categories | `components/Services.tsx` | Static source constants |
-| Portfolio teaser entries | `components/Portfolio.tsx` | Static source constants, currently not rendered by the visible portfolio section |
+| Service cards | `components/Services.tsx` | Static source constants |
 | Contact details and link targets | `components/Contact.tsx` | Static source constants |
 | Consultation draft | `components/BookingPage.tsx` | Component-local React state; no browser storage |
 | Consultation email | `api/send-consultation.js` | Sent through Resend; no application database write |

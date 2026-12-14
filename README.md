@@ -4,12 +4,11 @@ Experience the pinnacle of dark luxury. Nirvana Interiors offers bespoke archite
 
 ## Overview
 
-Nirvana Interiors is a modern web application showcasing high-end interior design services. Built with cutting-edge web technologies, this platform provides an elegant user experience for discovering luxury interior design solutions, browsing portfolio work, and booking consultations.
+Nirvana Interiors is a modern web application showcasing high-end interior design services. Built with cutting-edge web technologies, this platform provides an elegant user experience for discovering luxury interior design solutions and booking consultations.
 
 ## Features
 
 - **Modern Design**: Responsive, elegant interface with dark luxury aesthetic
-- **Portfolio Showcase**: Display of curated interior design projects
 - **Consultation Booking**: Integrated consultation request system
 - **SEO Optimized**: Built-in SEO support for search engine visibility
 - **Performance Optimized**: Fast-loading pages with optimized assets
@@ -75,7 +74,6 @@ nirvana-interiors/
 │   ├── Navbar.tsx
 │   ├── Hero.tsx
 │   ├── Services.tsx
-│   ├── Portfolio.tsx
 │   ├── WoodSculptures.tsx
 │   ├── BookingPage.tsx
 │   ├── Contact.tsx

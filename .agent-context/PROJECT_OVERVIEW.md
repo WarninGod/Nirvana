@@ -2,14 +2,14 @@
 
 ## What this project does
 
-Nirvana Interiors is a React single-page marketing site for an interior-design and handcrafted decor business. It presents the studio's services, craftsmanship messaging, joinery, portfolio status, contact details, and a consultation request form. The consultation is not a calendar booking: it collects project details and, in production, asks a serverless endpoint to email the inquiry.
+Nirvana Interiors is a React single-page marketing site for an interior-design and handcrafted decor business. It presents the studio's services, craftsmanship messaging, joinery, contact details, and a consultation request form. The consultation is not a calendar booking: it collects project details and, in production, asks a serverless endpoint to email the inquiry.
 
-The public site content describes modular kitchens, media/TV systems, interior decor, bespoke furnishings, and handcrafted products. The portfolio pages currently show "Coming Soon" rather than a browsable project gallery.
+The public site content describes modular kitchens, media/TV systems, interior decor, bespoke furnishings, and handcrafted products. The former portfolio and service project-preview sections have been removed.
 
 ## Objectives and features present in source
 
 - Responsive dark-and-gold brand presentation, with motion effects.
-- Home page sections for hero, services, craftsmanship, joinery/decor, portfolio, and contact.
+- Home page sections for hero, services, craftsmanship, joinery/decor, and contact.
 - Three service-detail views, populated by local static data.
 - Consultation form with a simulated success path during Vite development and an email API call in production.
 - Basic document SEO tags, a public web manifest, robots file, sitemap, and Vercel deployment configuration.

@@ -9,7 +9,6 @@ import { ServiceType } from './components/services/serviceData';
 import { motion, useScroll, useSpring, AnimatePresence } from 'framer-motion';
 
 // Lazy load heavy components for better performance
-const Portfolio = lazy(() => import('./components/Portfolio'));
 const WoodSculptures = lazy(() => import('./components/WoodSculptures'));
 const Craftsmanship = lazy(() => import('./components/Craftsmanship'));
 
@@ -101,12 +100,6 @@ const App: React.FC = () => {
               </div>
             </Suspense>
 
-            <Suspense fallback={<LoadingFallback />}>
-              <div id="portfolio">
-                <Portfolio />
-              </div>
-            </Suspense>
-            
             <div id="contact">
               <Contact onOpenBooking={handleNavigateToBooking} />
             </div>

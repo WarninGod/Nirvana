@@ -24,7 +24,7 @@
 - Existing README, Resend setup guide, and security audit report contain stale or contradicted claims. Confirm behavior in source before reusing their instructions.
 - The actual configured Vite development port is 3000, not the README's 5173.
 - The registered manifest is `public/manifest.json`; root `metadata.json` appears unused.
-- Portfolio currently shows "Coming Soon"; project card data/gallery code is dead unless intentionally reconnected.
+- The home portfolio section, its unused component, and service project-preview sections have been removed; there is no `#portfolio` navigation anchor.
 - The booking API currently trusts fields too much: escape HTML, validate server-side, limit abuse, and avoid returning raw exception details before production use.
 - Local `.env.local` contents were not inspected and must not be copied into generated notes.
 - No tests/lint/typecheck scripts are declared; Vite build alone is not a TypeScript type check.

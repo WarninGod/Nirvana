@@ -68,7 +68,7 @@ const Craftsmanship: React.FC = () => {
                 Our Signature Collection
               </h3>
               <p className="text-nirvana-muted font-light leading-relaxed mb-4">
-                Our portfolio reflects elegance, exclusivity, and fine craftsmanship:
+                Our collection reflects elegance, exclusivity, and fine craftsmanship:
               </p>
               <ul className="space-y-3">
                 {[

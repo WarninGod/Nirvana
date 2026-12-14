@@ -8,7 +8,7 @@ This project has no React Router or equivalent. The pathname remains the SPA ent
 
 | URL/state | Purpose and rendering | Data/API | Access and interactions |
 |---|---|---|---|
-| `/` with `currentPage = home` | Landing page rendered by `App.tsx`: `Navbar`, `Hero`, `Services`, lazy `Craftsmanship`, `WoodSculptures`, `Portfolio`, and `Contact`. The three lazy imports have a full-screen `LoadingFallback`. | Content is local constants; images/fonts include external Unsplash/Google Fonts resources. No app API or database read. | Public. Hash navigation targets `#home`, `#services`, `#craftsmanship`, `#sculptures`, `#portfolio`, and `#contact`. Booking buttons switch state to booking. Service cards switch to a service view. |
+| `/` with `currentPage = home` | Landing page rendered by `App.tsx`: `Navbar`, `Hero`, `Services`, lazy `Craftsmanship`, `WoodSculptures`, and `Contact`. The two lazy imports have a full-screen `LoadingFallback`. | Content is local constants; images/fonts include external Unsplash/Google Fonts resources. No app API or database read. | Public. Hash navigation targets `#home`, `#services`, `#craftsmanship`, `#sculptures`, and `#contact`. Booking buttons switch state to booking. Service cards switch to a service view. |
 | `/` with `currentPage = booking` | `BookingPage.tsx`, selected from home/service callbacks. It renders context, form, validation feedback, and success view. | Form values are local React state. Production submits JSON to `POST /api/send-consultation`; development simulates success. No database. | Public. Back/success actions return to home. Inputs are name, email, project type, optional budget, and project details. `required` exists on name/email only. |
 | `/` with `currentPage = service-kitchens` | `ServicePageLayout.tsx` with `serviceType="kitchens"` and content from `servicesData.kitchens`. | Static service hero, paragraphs, capabilities, and process. No API/database. | Public. Back returns home; Book and CTA open booking. |
 | `/` with `currentPage = service-media-panels` | Same layout with `serviceType="media-panels"`. | Static service data. No API/database. | Same navigation and access as kitchens. |
@@ -18,7 +18,7 @@ This project has no React Router or equivalent. The pathname remains the SPA ent
 
 ### Navigation destinations and dependencies
 
-- Navbar links use home-section hashes; Hero's "View Projects" targets `#portfolio`, and the Contact section is targeted by `#contact`.
+- Navbar links use home-section hashes; the Hero's consultation CTA opens booking, and the Contact section is targeted by `#contact`.
 - Navbar/CTA, Hero, Contact, and service CTAs call callbacks from `App.tsx` to switch the in-memory view.
 - The service cards use the `ServiceType` union and matching service IDs from `Services.tsx` and `serviceData.ts`.
 - Booking back/success and service back controls return to the home state. No browser-history state synchronization is implemented.
@@ -41,5 +41,5 @@ See [API_REFERENCE.md](./API_REFERENCE.md) for request/response details.
 - SEO metadata is global and static; service/booking views do not set per-view title, canonical URL, or description.
 - Sitemap lists the root and a subset of home hashes only; it does not list service/booking views (which are not real URLs).
 - `#craftsmanship` is duplicated in the DOM, so anchor targeting is ambiguous.
-- Portfolio and service portfolio previews intentionally render "Coming Soon"; the project data/gallery implementation in `Portfolio.tsx` is not connected to the visible component output.
+- The home portfolio section and service project-preview sections have been removed. There is no portfolio route or `#portfolio` anchor.
 
